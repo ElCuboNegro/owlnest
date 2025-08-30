@@ -1,0 +1,476 @@
+2025-08-28 04:47:02,836 - __main__ - INFO - Starting Owlnest MCP Server...
+2025-08-28 04:47:02,837 - __main__ - INFO - Initializing MCP Server on localhost:8000
+2025-08-28 04:47:02,838 - __main__ - INFO - Starting MCP Server on localhost:8000
+2025-08-28 04:47:02,888 - __main__ - INFO - MCP Server started successfully on localhost:8000
+2025-08-28 04:47:02,889 - __main__ - INFO - Server is ready to accept connections
+2025-08-28 04:47:03,043 - __main__ - INFO - New client connected: 0723f04b-942c-42ed-8e7a-3599f1b51475 from ('127.0.0.1', 52665)
+2025-08-28 04:47:03,044 - __main__ - INFO - Active clients: 1
+2025-08-28 04:47:03,046 - __main__ - INFO - Client 0723f04b-942c-42ed-8e7a-3599f1b51475: Connection closed by client
+2025-08-28 04:47:03,048 - __main__ - INFO - Client 0723f04b-942c-42ed-8e7a-3599f1b51475 disconnected. Active clients: 0
+2025-08-28 04:47:03,078 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:47:03,079 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language command into a structured device command.
+            Focus on simple device control commands like turning lights on/off, adjusting brightness, etc.
+
+            User input: "enciende las luces de la sala"
+
+            Available device functions:
+            - switch_1: turn device on/off
+            - brightness: adjust brightness (0-100)
+            - color_temp: adjust color temperature
+            - mode: set device mode
+
+            Please return a JSON response with:
+            {
+                "device_id": "the target device ID",
+                "function_code": "the function to execute",
+                "value": "the value to set"
+            }
+
+            If the command cannot be parsed, return null.
+
+2025-08-28 04:47:03,585 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:47:03,589 - OllamaLLMAdapter - INFO - Prompt:
+        Analyze the intent of this user input for a smart home automation system:
+
+        User input: "enciende las luces de la sala"
+
+        Consider these intent categories:
+        - control: direct device control (turn on/off, adjust settings)
+        - query: asking for information or status
+        - automation: creating rules or automation logic
+        - group: grouping devices together
+        - scene: creating or activating scenes
+        - configuration: changing system settings
+
+        Please return a JSON response with:
+        {
+            "intent": "the main intent category",
+            "confidence": 0.95,
+            "entities": ["device names", "actions", "values", "locations"],
+            "suggestions": ["helpful suggestions for completing the command"],
+            "action_type": "the specific action type if applicable",
+            "requires_devices": true/false,
+            "complexity": "simple/medium/complex"
+        }
+
+2025-08-28 04:47:04,102 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:47:04,104 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language input for advanced smart home features:
+
+            User input: "enciende las luces de la sala"
+
+            Analyze if this is a request for:
+            1. Device grouping (e.g., "bathroom and bedroom belong to same space")
+            2. Automation rules (e.g., "when I turn on this switch, turn on this light")
+            3. Scene creation (e.g., "create a movie night scene")
+            4. Complex device control (e.g., "turn on all lights in the living room")
+
+            Please return a JSON response with:
+            {
+                "command_type": "group|automation|scene|complex_control|other",
+                "description": "what this command is trying to achieve",
+                "devices_involved": ["list of device names or IDs mentioned"],
+                "actions": ["list of actions to perform"],
+                "conditions": ["list of conditions if applicable"],
+                "parameters": {"additional parameters"},
+                "can_execute": true/false,
+                "reason": "why it can or cannot be executed"
+            }
+
+2025-08-28 04:47:04,618 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:47:04,619 - OllamaLLMAdapter - INFO - Prompt:
+        The user is typing this command for smart home control:
+
+        "enciende las luces de la sala"
+
+        Please suggest 3-5 ways to complete this command. Consider:
+        - Device control commands
+        - Automation rules
+        - Device grouping
+        - Scene creation
+
+        Return as a JSON array:
+        [
+            "suggestion 1",
+            "suggestion 2",
+            "suggestion 3"
+        ]
+
+2025-08-28 04:48:38,235 - owlnest.cli - INFO - Starting talk command processing for query: 'enciende las luces de la sala'
+2025-08-28 04:48:38,236 - owlnest.cli - DEBUG - Talk command parameters - verbose: False, context: True
+2025-08-28 04:48:38,238 - owlnest.cli - INFO - Loading configuration and creating container
+2025-08-28 04:48:38,244 - owlnest.cli - INFO - Set default LLM provider to 'ollama'
+2025-08-28 04:48:38,245 - owlnest.cli - INFO - Container created successfully
+2025-08-28 04:48:38,246 - owlnest.cli - INFO - Ensuring MCP server is running
+2025-08-28 04:48:38,249 - owlnest.cli - INFO - Checking MCP server status on 127.0.0.1:8000
+2025-08-28 04:48:39,267 - owlnest.cli - INFO - MCP server is not running or not accessible
+2025-08-28 04:48:39,268 - owlnest.cli - INFO - Starting MCP server in background subprocess
+2025-08-28 04:48:39,269 - owlnest.cli - DEBUG - Starting MCP server with command: C:\Python311\python.exe -m owlnest.mcp.server
+2025-08-28 04:48:40,937 - __main__ - INFO - Starting Owlnest MCP Server...
+2025-08-28 04:48:40,937 - __main__ - INFO - Initializing MCP Server on localhost:8000
+2025-08-28 04:48:40,937 - __main__ - INFO - Starting MCP Server on localhost:8000
+2025-08-28 04:48:40,994 - __main__ - INFO - MCP Server started successfully on localhost:8000
+2025-08-28 04:48:40,994 - __main__ - INFO - Server is ready to accept connections
+2025-08-28 04:48:41,311 - __main__ - INFO - New client connected: 7ab83f8c-b614-4ac3-b7c6-a33b97fb1b7f from ('127.0.0.1', 53674)
+2025-08-28 04:48:41,312 - __main__ - INFO - Active clients: 1
+2025-08-28 04:48:41,312 - __main__ - INFO - Client 7ab83f8c-b614-4ac3-b7c6-a33b97fb1b7f: Connection closed by client
+2025-08-28 04:48:41,312 - owlnest.cli - INFO - MCP server started successfully and is now accessible
+2025-08-28 04:48:41,313 - __main__ - INFO - Client 7ab83f8c-b614-4ac3-b7c6-a33b97fb1b7f disconnected. Active clients: 0
+2025-08-28 04:48:41,314 - owlnest.cli - INFO - Getting MCP tools and LLM services from container
+2025-08-28 04:48:41,317 - owlnest.cli - INFO - Successfully retrieved services from container
+2025-08-28 04:48:41,318 - owlnest.cli - INFO - Active LLM provider: ollama
+2025-08-28 04:48:41,340 - owlnest.cli - INFO - Gathering device context as requested
+2025-08-28 04:48:41,341 - owlnest.cli - DEBUG - Device context gathered: {}
+2025-08-28 04:48:41,342 - owlnest.cli - INFO - Starting Ollama + MCP processing
+2025-08-28 04:48:41,343 - owlnest.cli - INFO - Starting Ollama + MCP processing for query: 'enciende las luces de la sala'
+2025-08-28 04:48:41,344 - owlnest.cli - DEBUG - Device context: {}
+2025-08-28 04:48:41,344 - owlnest.cli - INFO - Calling Ollama to process natural language command
+2025-08-28 04:48:41,345 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:48:41,347 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language command into a structured device command.
+            Focus on simple device control commands like turning lights on/off, adjusting brightness, etc.
+
+            User input: "enciende las luces de la sala"
+
+            Available device functions:
+            - switch_1: turn device on/off
+            - brightness: adjust brightness (0-100)
+            - color_temp: adjust color temperature
+            - mode: set device mode
+
+            Please return a JSON response with:
+            {
+                "device_id": "the target device ID",
+                "function_code": "the function to execute",
+                "value": "the value to set"
+            }
+
+            If the command cannot be parsed, return null.
+
+2025-08-28 04:48:41,854 - owlnest.cli - DEBUG - Ollama returned command: None
+2025-08-28 04:48:41,856 - owlnest.cli - INFO - No device command returned, getting AI analysis
+2025-08-28 04:48:41,857 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:48:41,858 - OllamaLLMAdapter - INFO - Prompt:
+        Analyze the intent of this user input for a smart home automation system:
+
+        User input: "enciende las luces de la sala"
+
+        Consider these intent categories:
+        - control: direct device control (turn on/off, adjust settings)
+        - query: asking for information or status
+        - automation: creating rules or automation logic
+        - group: grouping devices together
+        - scene: creating or activating scenes
+        - configuration: changing system settings
+
+        Please return a JSON response with:
+        {
+            "intent": "the main intent category",
+            "confidence": 0.95,
+            "entities": ["device names", "actions", "values", "locations"],
+            "suggestions": ["helpful suggestions for completing the command"],
+            "action_type": "the specific action type if applicable",
+            "requires_devices": true/false,
+            "complexity": "simple/medium/complex"
+        }
+
+2025-08-28 04:48:42,367 - owlnest.cli - DEBUG - Intent analysis: {'intent': 'unknown', 'confidence': 0.0, 'entities': [], 'suggestions': [], 'action_type': 'unknown', 'requires_devices': False, 'complexity': 'simple'}
+2025-08-28 04:48:42,369 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:48:42,370 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language input for advanced smart home features:
+
+            User input: "enciende las luces de la sala"
+
+            Analyze if this is a request for:
+            1. Device grouping (e.g., "bathroom and bedroom belong to same space")
+            2. Automation rules (e.g., "when I turn on this switch, turn on this light")
+            3. Scene creation (e.g., "create a movie night scene")
+            4. Complex device control (e.g., "turn on all lights in the living room")
+
+            Please return a JSON response with:
+            {
+                "command_type": "group|automation|scene|complex_control|other",
+                "description": "what this command is trying to achieve",
+                "devices_involved": ["list of device names or IDs mentioned"],
+                "actions": ["list of actions to perform"],
+                "conditions": ["list of conditions if applicable"],
+                "parameters": {"additional parameters"},
+                "can_execute": true/false,
+                "reason": "why it can or cannot be executed"
+            }
+
+2025-08-28 04:48:42,884 - owlnest.cli - DEBUG - Complex command analysis: {'command_type': 'other', 'description': 'Could not parse complex command', 'devices_involved': [], 'actions': [], 'conditions': [], 'parameters': {}, 'can_execute': False, 'reason': 'Failed to parse command'}
+2025-08-28 04:48:42,886 - owlnest.cli - INFO - Returning conversational response
+2025-08-28 04:48:42,888 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:48:42,889 - OllamaLLMAdapter - INFO - Prompt:
+        The user is typing this command for smart home control:
+
+        "enciende las luces de la sala"
+
+        Please suggest 3-5 ways to complete this command. Consider:
+        - Device control commands
+        - Automation rules
+        - Device grouping
+        - Scene creation
+
+        Return as a JSON array:
+        [
+            "suggestion 1",
+            "suggestion 2",
+            "suggestion 3"
+        ]
+
+2025-08-28 04:48:43,398 - owlnest.cli - INFO - Got result from Ollama + MCP processing
+2025-08-28 04:49:46,290 - owlnest.cli - INFO - Starting talk command processing for query: 'enciende las luces de la sala'
+2025-08-28 04:49:46,291 - owlnest.cli - INFO - Loading configuration and creating container
+2025-08-28 04:49:46,295 - owlnest.cli - INFO - Set default LLM provider to 'ollama'
+2025-08-28 04:49:46,296 - owlnest.cli - INFO - Container created successfully
+2025-08-28 04:49:46,297 - owlnest.cli - INFO - Ensuring MCP server is running
+2025-08-28 04:49:46,298 - owlnest.cli - INFO - Checking MCP server status on 127.0.0.1:8000
+2025-08-28 04:49:46,302 - owlnest.cli - INFO - MCP server is already running and accessible
+2025-08-28 04:49:46,303 - __main__ - INFO - New client connected: c1b553d4-cbce-4707-920a-8b29b947531a from ('127.0.0.1', 53758)
+2025-08-28 04:49:46,303 - __main__ - INFO - Active clients: 1
+2025-08-28 04:49:46,303 - owlnest.cli - INFO - Getting MCP tools and LLM services from container
+2025-08-28 04:49:46,304 - __main__ - INFO - Client c1b553d4-cbce-4707-920a-8b29b947531a: Connection closed by client
+2025-08-28 04:49:46,304 - __main__ - INFO - Client c1b553d4-cbce-4707-920a-8b29b947531a disconnected. Active clients: 0
+2025-08-28 04:49:46,307 - owlnest.cli - INFO - Successfully retrieved services from container
+2025-08-28 04:49:46,308 - owlnest.cli - INFO - Active LLM provider: ollama
+2025-08-28 04:49:46,330 - owlnest.cli - INFO - Gathering device context as requested
+2025-08-28 04:49:46,331 - owlnest.cli - INFO - Starting device context gathering
+2025-08-28 04:49:46,331 - owlnest.cli - INFO - Listing all devices
+2025-08-28 04:49:46,332 - owlnest.cli - ERROR - Error gathering device context: 'DeviceManagementUseCase' object has no attribute 'list_devices'
+2025-08-28 04:49:46,333 - owlnest.cli - INFO - Starting Ollama + MCP processing
+2025-08-28 04:49:46,334 - owlnest.cli - INFO - Starting Ollama + MCP processing for query: 'enciende las luces de la sala'
+2025-08-28 04:49:46,335 - owlnest.cli - INFO - Calling Ollama to process natural language command
+2025-08-28 04:49:46,336 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:49:46,337 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language command into a structured device command.
+            Focus on simple device control commands like turning lights on/off, adjusting brightness, etc.
+
+            User input: "enciende las luces de la sala"
+
+            Available device functions:
+            - switch_1: turn device on/off
+            - brightness: adjust brightness (0-100)
+            - color_temp: adjust color temperature
+            - mode: set device mode
+
+            Please return a JSON response with:
+            {
+                "device_id": "the target device ID",
+                "function_code": "the function to execute",
+                "value": "the value to set"
+            }
+
+            If the command cannot be parsed, return null.
+
+2025-08-28 04:49:46,844 - owlnest.cli - INFO - No device command returned, getting AI analysis
+2025-08-28 04:49:46,845 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:49:46,847 - OllamaLLMAdapter - INFO - Prompt:
+        Analyze the intent of this user input for a smart home automation system:
+
+        User input: "enciende las luces de la sala"
+
+        Consider these intent categories:
+        - control: direct device control (turn on/off, adjust settings)
+        - query: asking for information or status
+        - automation: creating rules or automation logic
+        - group: grouping devices together
+        - scene: creating or activating scenes
+        - configuration: changing system settings
+
+        Please return a JSON response with:
+        {
+            "intent": "the main intent category",
+            "confidence": 0.95,
+            "entities": ["device names", "actions", "values", "locations"],
+            "suggestions": ["helpful suggestions for completing the command"],
+            "action_type": "the specific action type if applicable",
+            "requires_devices": true/false,
+            "complexity": "simple/medium/complex"
+        }
+
+2025-08-28 04:49:47,359 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:49:47,360 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language input for advanced smart home features:
+
+            User input: "enciende las luces de la sala"
+
+            Analyze if this is a request for:
+            1. Device grouping (e.g., "bathroom and bedroom belong to same space")
+            2. Automation rules (e.g., "when I turn on this switch, turn on this light")
+            3. Scene creation (e.g., "create a movie night scene")
+            4. Complex device control (e.g., "turn on all lights in the living room")
+
+            Please return a JSON response with:
+            {
+                "command_type": "group|automation|scene|complex_control|other",
+                "description": "what this command is trying to achieve",
+                "devices_involved": ["list of device names or IDs mentioned"],
+                "actions": ["list of actions to perform"],
+                "conditions": ["list of conditions if applicable"],
+                "parameters": {"additional parameters"},
+                "can_execute": true/false,
+                "reason": "why it can or cannot be executed"
+            }
+
+2025-08-28 04:49:47,872 - owlnest.cli - INFO - Returning conversational response
+2025-08-28 04:49:47,874 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:49:47,875 - OllamaLLMAdapter - INFO - Prompt:
+        The user is typing this command for smart home control:
+
+        "enciende las luces de la sala"
+
+        Please suggest 3-5 ways to complete this command. Consider:
+        - Device control commands
+        - Automation rules
+        - Device grouping
+        - Scene creation
+
+        Return as a JSON array:
+        [
+            "suggestion 1",
+            "suggestion 2",
+            "suggestion 3"
+        ]
+
+2025-08-28 04:49:48,387 - owlnest.cli - INFO - Got result from Ollama + MCP processing
+2025-08-28 04:50:31,870 - owlnest.cli - INFO - Starting talk command processing for query: 'enciende las luces de la sala'
+2025-08-28 04:50:31,872 - owlnest.cli - INFO - Loading configuration and creating container
+2025-08-28 04:50:31,875 - owlnest.cli - INFO - Set default LLM provider to 'ollama'
+2025-08-28 04:50:31,876 - owlnest.cli - INFO - Container created successfully
+2025-08-28 04:50:31,877 - owlnest.cli - INFO - Ensuring MCP server is running
+2025-08-28 04:50:31,879 - owlnest.cli - INFO - Checking MCP server status on 127.0.0.1:8000
+2025-08-28 04:50:31,883 - __main__ - INFO - New client connected: 8072da9d-df19-4316-9277-c051e5a3cc09 from ('127.0.0.1', 53810)
+2025-08-28 04:50:31,882 - owlnest.cli - INFO - MCP server is already running and accessible
+2025-08-28 04:50:31,883 - __main__ - INFO - Active clients: 1
+2025-08-28 04:50:31,883 - __main__ - INFO - Client 8072da9d-df19-4316-9277-c051e5a3cc09: Connection closed by client
+2025-08-28 04:50:31,884 - __main__ - INFO - Client 8072da9d-df19-4316-9277-c051e5a3cc09 disconnected. Active clients: 0
+2025-08-28 04:50:31,883 - owlnest.cli - INFO - Getting MCP tools and LLM services from container
+2025-08-28 04:50:31,887 - owlnest.cli - INFO - Successfully retrieved services from container
+2025-08-28 04:50:31,888 - owlnest.cli - INFO - Active LLM provider: ollama
+2025-08-28 04:50:31,910 - owlnest.cli - INFO - Gathering device context as requested
+2025-08-28 04:50:31,911 - owlnest.cli - INFO - Starting device context gathering
+2025-08-28 04:50:31,912 - owlnest.cli - INFO - Listing all devices
+2025-08-28 04:50:31,914 - owlnest.cli - ERROR - Error gathering device context: 'DeviceManagementUseCase' object has no attribute 'list_devices'
+2025-08-28 04:50:31,915 - owlnest.cli - INFO - Starting Ollama + MCP processing
+2025-08-28 04:50:31,917 - owlnest.cli - INFO - Starting Ollama + MCP processing for query: 'enciende las luces de la sala'
+2025-08-28 04:50:31,917 - owlnest.cli - INFO - Calling Ollama to process natural language command
+2025-08-28 04:50:31,918 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:50:31,919 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language command into a structured device command.
+            Focus on simple device control commands like turning lights on/off, adjusting brightness, etc.
+
+            User input: "enciende las luces de la sala"
+
+            Available device functions:
+            - switch_1: turn device on/off
+            - brightness: adjust brightness (0-100)
+            - color_temp: adjust color temperature
+            - mode: set device mode
+
+            Please return a JSON response with:
+            {
+                "device_id": "the target device ID",
+                "function_code": "the function to execute",
+                "value": "the value to set"
+            }
+
+            If the command cannot be parsed, return null.
+
+2025-08-28 04:50:32,430 - owlnest.cli - INFO - No device command returned, getting AI analysis
+2025-08-28 04:50:32,432 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:50:32,434 - OllamaLLMAdapter - INFO - Prompt:
+        Analyze the intent of this user input for a smart home automation system:
+
+        User input: "enciende las luces de la sala"
+
+        Consider these intent categories:
+        - control: direct device control (turn on/off, adjust settings)
+        - query: asking for information or status
+        - automation: creating rules or automation logic
+        - group: grouping devices together
+        - scene: creating or activating scenes
+        - configuration: changing system settings
+
+        Please return a JSON response with:
+        {
+            "intent": "the main intent category",
+            "confidence": 0.95,
+            "entities": ["device names", "actions", "values", "locations"],
+            "suggestions": ["helpful suggestions for completing the command"],
+            "action_type": "the specific action type if applicable",
+            "requires_devices": true/false,
+            "complexity": "simple/medium/complex"
+        }
+
+2025-08-28 04:50:32,944 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:50:32,945 - OllamaLLMAdapter - INFO - Prompt:
+            Parse this natural language input for advanced smart home features:
+
+            User input: "enciende las luces de la sala"
+
+            Analyze if this is a request for:
+            1. Device grouping (e.g., "bathroom and bedroom belong to same space")
+            2. Automation rules (e.g., "when I turn on this switch, turn on this light")
+            3. Scene creation (e.g., "create a movie night scene")
+            4. Complex device control (e.g., "turn on all lights in the living room")
+
+            Please return a JSON response with:
+            {
+                "command_type": "group|automation|scene|complex_control|other",
+                "description": "what this command is trying to achieve",
+                "devices_involved": ["list of device names or IDs mentioned"],
+                "actions": ["list of actions to perform"],
+                "conditions": ["list of conditions if applicable"],
+                "parameters": {"additional parameters"},
+                "can_execute": true/false,
+                "reason": "why it can or cannot be executed"
+            }
+
+2025-08-28 04:50:33,459 - owlnest.cli - INFO - Returning conversational response
+2025-08-28 04:50:33,461 - OllamaLLMAdapter - INFO - Ollama request to http://127.0.0.1:11434 with model llama2
+2025-08-28 04:50:33,462 - OllamaLLMAdapter - INFO - Prompt:
+        The user is typing this command for smart home control:
+
+        "enciende las luces de la sala"
+
+        Please suggest 3-5 ways to complete this command. Consider:
+        - Device control commands
+        - Automation rules
+        - Device grouping
+        - Scene creation
+
+        Return as a JSON array:
+        [
+            "suggestion 1",
+            "suggestion 2",
+            "suggestion 3"
+        ]
+
+2025-08-28 04:50:33,974 - owlnest.cli - INFO - Got result from Ollama + MCP processing
+2025-08-28 04:52:37,443 - __main__ - INFO - New client connected: 7bb4f745-016b-45f6-bece-7fef1ba0d82c from ('127.0.0.1', 53968)
+2025-08-28 04:52:37,444 - __main__ - INFO - Active clients: 1
+2025-08-28 04:52:37,445 - __main__ - INFO - Client 7bb4f745-016b-45f6-bece-7fef1ba0d82c: Connection closed by client
+2025-08-28 04:52:37,446 - __main__ - INFO - Client 7bb4f745-016b-45f6-bece-7fef1ba0d82c disconnected. Active clients: 0
+2025-08-28 04:53:12,906 - __main__ - INFO - New client connected: 844cb1f7-2674-4d1f-96e4-67110643ff0f from ('127.0.0.1', 59637)
+2025-08-28 04:53:12,906 - __main__ - INFO - Active clients: 1
+2025-08-28 04:53:12,906 - __main__ - INFO - Client 844cb1f7-2674-4d1f-96e4-67110643ff0f: Connection closed by client
+2025-08-28 04:53:12,906 - __main__ - INFO - Client 844cb1f7-2674-4d1f-96e4-67110643ff0f disconnected. Active clients: 0
+2025-08-28 04:54:32,076 - __main__ - INFO - New client connected: 012c9b9b-d575-42c0-b2ef-7a329123d8da from ('127.0.0.1', 59734)
+2025-08-28 04:54:32,077 - __main__ - INFO - Active clients: 1
+2025-08-28 04:54:32,078 - __main__ - INFO - Client 012c9b9b-d575-42c0-b2ef-7a329123d8da: Connection closed by client
+2025-08-28 04:54:32,079 - __main__ - INFO - Client 012c9b9b-d575-42c0-b2ef-7a329123d8da disconnected. Active clients: 0
+2025-08-28 04:55:35,271 - __main__ - INFO - New client connected: 4294be7f-0d92-43b6-a9ed-117cf2b85323 from ('127.0.0.1', 59813)
+2025-08-28 04:55:35,272 - __main__ - INFO - Active clients: 1
+2025-08-28 04:55:35,272 - __main__ - INFO - Client 4294be7f-0d92-43b6-a9ed-117cf2b85323: Connection closed by client
+2025-08-28 04:55:35,273 - __main__ - INFO - Client 4294be7f-0d92-43b6-a9ed-117cf2b85323 disconnected. Active clients: 0
+2025-08-28 04:56:21,662 - __main__ - INFO - New client connected: 44f5f07b-88d6-488a-bf90-7464f8724630 from ('127.0.0.1', 59862)
+2025-08-28 04:56:21,662 - __main__ - INFO - Active clients: 1
+2025-08-28 04:56:21,663 - __main__ - INFO - Client 44f5f07b-88d6-488a-bf90-7464f8724630: Connection closed by client
+2025-08-28 04:56:21,663 - __main__ - INFO - Client 44f5f07b-88d6-488a-bf90-7464f8724630 disconnected. Active clients: 0
+2025-08-28 04:59:43,654 - __main__ - INFO - New client connected: 9c80d9ad-bca4-4b3a-b716-8e37b61dd6f4 from ('127.0.0.1', 63272)
+2025-08-28 04:59:43,654 - __main__ - INFO - Active clients: 1
+2025-08-28 04:59:43,654 - __main__ - INFO - Client 9c80d9ad-bca4-4b3a-b716-8e37b61dd6f4: Connection closed by client
+2025-08-28 04:59:43,655 - __main__ - INFO - Client 9c80d9ad-bca4-4b3a-b716-8e37b61dd6f4 disconnected. Active clients: 0

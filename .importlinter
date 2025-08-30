@@ -1,0 +1,74 @@
+# Import Linter Configuration for Owlnest
+# This file enforces architectural constraints and prevents circular dependencies
+
+[importlinter]
+root_package = owlnest
+include_external_packages = True
+exclude_type_checking_imports = True
+
+# Core Hexagonal Architecture Layers - Dependency Flow
+[importlinter:contract:hexagonal_layers]
+name = Hexagonal Architecture - Layered Dependencies
+type = layers
+layers =
+    owlnest.cli
+    owlnest.mcp
+    owlnest.infrastructure
+    owlnest.application
+    owlnest.domain
+
+# Domain Layer - Pure business logic, no external dependencies
+[importlinter:contract:domain_purity]
+name = Domain Layer - Pure business logic only
+type = forbidden
+source_modules = owlnest.domain
+forbidden_modules = owlnest.application, owlnest.infrastructure, owlnest.mcp, owlnest.cli
+
+# Application Layer - Orchestrates domain operations
+[importlinter:contract:application_layer]
+name = Application Layer - Domain orchestration only
+type = forbidden
+source_modules = owlnest.application
+forbidden_modules = owlnest.infrastructure, owlnest.mcp, owlnest.cli
+
+# Infrastructure Layer - Implements domain ports
+[importlinter:contract:infrastructure_layer]
+name = Infrastructure Layer - Domain implementation only
+type = forbidden
+source_modules = owlnest.infrastructure
+forbidden_modules = owlnest.mcp, owlnest.cli
+
+# MCP Layer - Protocol implementation, no CLI dependencies
+[importlinter:contract:mcp_layer]
+name = MCP Layer - Protocol implementation only
+type = forbidden
+source_modules = owlnest.mcp
+forbidden_modules = owlnest.cli
+
+# CLI Layer - Presentation layer, access through container
+[importlinter:contract:cli_layer]
+name = CLI Layer - Container-based access only
+type = forbidden
+source_modules = owlnest.cli
+forbidden_modules = owlnest.mcp.server, owlnest.mcp.client, owlnest.mcp.tools, owlnest.mcp.models
+
+# Ports - Abstract interfaces only
+[importlinter:contract:ports_contract]
+name = Ports - Abstract interfaces only
+type = forbidden
+source_modules = owlnest.domain.ports
+forbidden_modules = owlnest.infrastructure, owlnest.mcp, owlnest.cli
+
+# Entities - Pure domain objects
+[importlinter:contract:entities_contract]
+name = Entities - Pure domain objects
+type = forbidden
+source_modules = owlnest.domain.entities
+forbidden_modules = owlnest.infrastructure, owlnest.mcp, owlnest.cli
+
+# Use Cases - Domain orchestration
+[importlinter:contract:use_cases_contract]
+name = Use Cases - Domain orchestration only
+type = forbidden
+source_modules = owlnest.application.use_cases
+forbidden_modules = owlnest.infrastructure, owlnest.mcp, owlnest.cli
